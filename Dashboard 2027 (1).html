@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<title>Dashboard 2027</title>
+<meta name="claude:search" content="Persoonlijk dashboard voor 2027 voor op de telefoon. Houdt dagelijkse gewoontes, eetpatroon, water, stappen en sport bij, plus schoonmaaktaken per kamer, budget per salarisperiode (25e tot 25e), een leesdoel van 60 boeken en gewicht. Habit tracker en huishoudplanner.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f6f5f2;--card:#fff;--tx:#1d1d1f;--mu:#6b6b72;--bd:#e2e0da;--ac:#2f6fed;--g:#2fb344;--y:#f5c518;--p:#8e44ad;--o:#f59f00;--r:#e03131;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141416;--card:#1f1f23;--tx:#f0f0f2;--mu:#9a9aa3;--bd:#34343a;--ac:#6c9bff;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#141416;--card:#1f1f23;--tx:#f0f0f2;--mu:#9a9aa3;--bd:#34343a;--ac:#6c9bff;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:96px}
+#app{max-width:520px;margin:0 auto;padding:12px}
+h1{font-size:20px;margin:4px 0 12px;display:flex;justify-content:space-between;align-items:center}
+h2{font-size:17px;margin:0 0 10px}
+.c{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:14px;margin-bottom:12px}
+.m{color:var(--mu);font-size:13px}
+.b{min-height:48px;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:12px;font-size:16px;padding:0 14px;cursor:pointer}
+.b.p{background:var(--ac);color:#fff;border-color:var(--ac)}
+.b.s{min-height:40px;font-size:14px;padding:0 10px}
+.row{display:flex;gap:8px;align-items:center;margin:6px 0;flex-wrap:wrap}
+.row>.grow{flex:1;min-width:0}
+input,select{min-height:46px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);border-radius:12px;padding:0 12px;font-size:16px;width:100%}
+.in{display:flex;gap:8px;margin-top:8px}.in input{flex:1;min-width:0}.in select{width:auto}
+.chk{display:flex;align-items:center;gap:12px;width:100%;text-align:left;min-height:52px;margin:4px 0}
+.box{width:28px;height:28px;border-radius:8px;border:2px solid var(--mu);flex:none;display:grid;place-items:center;font-weight:700;color:#fff}
+.on .box{background:var(--g);border-color:var(--g)}
+.cups{display:flex;gap:8px}.cup{flex:1;font-size:26px;min-height:56px}.cup.on{background:var(--ac)}
+.warn{color:var(--r);font-weight:600;margin-top:6px}
+.moods{display:flex;gap:8px}.moods .b{flex:1;min-height:64px;color:#fff;font-weight:600;border:3px solid transparent}
+.moods .b.sel{border-color:var(--tx)}
+.dot{width:26px;height:26px;border-radius:50%;border:1.5px solid var(--bd);display:inline-grid;place-items:center;font-size:10px;color:#fff;flex:none}
+.wk{display:flex;justify-content:space-between;text-align:center;font-size:12px;color:var(--mu)}
+.wk div{display:flex;flex-direction:column;align-items:center;gap:4px}
+.mon{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.bar{height:16px;background:var(--bd);border-radius:9px;overflow:hidden;position:relative}
+.bar i{display:block;height:100%;background:var(--ac)}
+.big{font-size:28px;font-weight:700}
+.t{border-top:1px solid var(--bd);padding:10px 0}
+.t.late .tt{color:var(--r)}.tt{font-weight:600}
+.tag{font-size:12px;background:var(--bg);border:1px solid var(--bd);border-radius:8px;padding:1px 7px;color:var(--mu);margin-left:6px}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--bd);display:flex;padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px));z-index:5}
+nav button{flex:1;border:0;background:none;color:var(--mu);font-size:11px;min-height:52px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}
+nav button span{font-size:22px}nav button.act{color:var(--ac);font-weight:700}
+.st{color:#c9c9cf;font-size:26px;cursor:pointer;padding:0 2px}.st.f{color:var(--o)}
+.x{color:var(--r);background:none;border:0;font-size:22px;min-width:44px;min-height:44px;cursor:pointer}
+textarea{width:100%;min-height:140px;border-radius:12px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);padding:8px;font:12px monospace}
+svg text{fill:var(--mu);font-size:10px}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<nav id="nav"></nav>
+<script>
+const $=s=>document.querySelector(s),pad=n=>String(n).padStart(2,'0'),uid=()=>Math.random().toString(36).slice(2,9);
+const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const P=s=>{const[a,b,c]=s.split('-');return new Date(+a,b-1,+c)};
+const add=(s,n)=>{const d=P(s);d.setDate(d.getDate()+n);return ymd(d)};
+const today=()=>ymd(new Date()),wk=s=>add(s,-((P(s).getDay()+6)%7));
+const fd=s=>P(s).toLocaleDateString('nl-NL',{day:'numeric',month:'short'});
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const num=v=>parseFloat(String(v).replace(',','.')),sum=a=>a.reduce((x,y)=>x+y,0);
+const eur=n=>n.toLocaleString('nl-NL',{style:'currency',currency:'EUR'});
+const FQ={'Dagelijks':1,'Om de dag':2,'Wekelijks':7,'Tweewekelijks':14,'Maandelijks':30};
+let S=null;try{S=JSON.parse(localStorage.getItem('dash27'))}catch(e){}
+S=Object.assign({days:{},work:[],rooms:null,fixed:[],fin:{},sav:{start:0,list:[]},books:[],kg:[],tab:0,per:null,edit:null,set:false},S||{});
+const save=()=>{try{localStorage.setItem('dash27',JSON.stringify(S))}catch(e){}};
+if(!S.rooms){const seed=[
+['Woonkamer en keuken',[['Aanrecht & eettafel afnemen','Dagelijks'],['Vaatwasser in-/uitruimen','Dagelijks'],['Speelgoed/rommel 5-minuten-ronde','Dagelijks'],['Kookplaat & gootsteen','Wekelijks'],['Stofzuigen & dweilen','Wekelijks'],['Koelkast & oven checken','Maandelijks']]],
+['Waskamer',[['1 was draaien/ophangen','Om de dag'],['Wasmand wegwerken/vouwen','Wekelijks'],['Pluizenfilter & wasmachine schoonmaken','Maandelijks']]],
+['Gang',[['Schoenen & jassen rechtzetten','Dagelijks'],['Stofzuigen/mat uitkloppen','Wekelijks']]],
+['Toilet',[['Snelle doek over bril & kraan','Om de dag'],['Toilet grondig schoonmaken & vloer','Wekelijks']]],
+['Badkamer',[['Wastafel & spiegel afnemen','Wekelijks'],['Douche/bad & vloer schoonmaken','Wekelijks'],['Handdoeken vervangen','Wekelijks']]],
+['Slaapkamer 1 (ouders)',[['Bed luchten/opmaken','Dagelijks'],['Stofzuigen & afstoffen','Wekelijks'],['Beddengoed verschonen','Tweewekelijks']]],
+['Slaapkamer 2 (kinderen)',[['Speelgoed/kleren opruimen','Dagelijks'],['Stofzuigen & afstoffen','Wekelijks'],['Beddengoed verschonen','Tweewekelijks']]]];
+S.rooms=seed.map(([n,t])=>({n,t:t.map(([x,f])=>({id:uid(),t:x,f,due:'2027-01-01'}))}));save()}
+S.rooms.forEach(r=>r.t.forEach(k=>{if(k.due<'2027-01-01')k.due='2027-01-01'}));save();
+const D=()=>S.days[today()]||(S.days[today()]={c:[0,0,0,0],coffee:0,water:0,steps:'',mood:''});
+const MC={g:'var(--g)',y:'var(--y)',p:'var(--p)'};
+const adj=(y,m)=>{const d=new Date(y,m,25),w=d.getDay();if(w===6)d.setDate(27);else if(w===0)d.setDate(26);return ymd(d)};
+const PER=[...Array(12)].map((_,i)=>({s:adj(2027,i-1),e:adj(2027,i)}));
+const curPer=()=>{const t=today();const i=PER.findIndex(p=>t>=p.s&&t<p.e);return i<0?0:i};
+const cp=()=>S.per==null?curPer():S.per;
+const F=i=>S.fin[i]||(S.fin[i]={paid:{},g:[],o:[]});
+const T=(r,t)=>S.rooms[r].t.find(x=>x.id===t);
+const fopt=(v,id)=>`<select id="${id}">${Object.keys(FQ).map(k=>`<option${k===v?' selected':''}>${k}</option>`).join('')}</select>`;
+const v$=id=>($('#'+id)||{value:''}).value.trim();
+const H={
+tab(i){S.tab=i;S.set=false;scrollTo(0,0)},
+set(){S.set=!S.set},
+chk(i){const d=D();d.c[i]=d.c[i]?0:1},
+cup(i){const d=D();d.coffee=d.coffee===i+1?i:i+1},
+cof(n){const d=D();d.coffee=Math.max(0,d.coffee+n)},
+mood(m){const d=D();d.mood=d.mood===m?'':m},
+water(n){const d=D();d.water=Math.max(0,d.water+n)},
+wreset(){D().water=0},
+steps(v){D().steps=v},
+train(n){if(n>0)S.work.push(today());else S.work.pop()},
+newday(){const d=D();d.c=[0,0,0,0];d.coffee=0;d.water=0},
+done(r,t){const k=T(r,t);k.due=add(today(),FQ[k.f]||1)},
+push(r,t,n){const k=T(r,t);k.due=add(k.due<today()?today():k.due,n)},
+edit(id){S.edit=S.edit===id?null:id},
+saveT(r,t){const k=T(r,t);k.t=v$('et')||k.t;k.f=v$('ef');S.edit=null},
+delT(r,t){S.rooms[r].t=S.rooms[r].t.filter(x=>x.id!==t);S.edit=null},
+addT(r){const v=v$('nt'+r);if(v)S.rooms[r].t.push({id:uid(),t:v,f:v$('nf'+r),due:today()<'2027-01-01'?'2027-01-01':today()})},
+per(i){S.per=i},
+fixAdd(){const a=num(v$('fa')),d=v$('fd');if(d&&a>=0)S.fixed.push({id:uid(),d,a})},
+fixDel(id){S.fixed=S.fixed.filter(x=>x.id!==id)},
+paid(id){const f=F(cp());f.paid[id]=!f.paid[id]},
+gAdd(){const a=num(v$('ga'));if(a>0)F(cp()).g.push(a)},
+gDel(i){F(cp()).g.splice(i,1)},
+oAdd(){const a=num(v$('oa')),d=v$('od');if(a>0)F(cp()).o.push({d:d||'Uitgave',a})},
+oDel(i){F(cp()).o.splice(i,1)},
+savStart(v){S.sav.start=num(v)||0},
+savAdd(){const a=num(v$('sa'));if(a)S.sav.list.push({d:today(),a})},
+savDel(i){S.sav.list.splice(i,1)},
+bAdd(){const t=v$('bt');if(!t)return;const st=v$('bs');S.books.push({id:uid(),t,a:v$('ba'),form:v$('bf'),stars:+v$('br'),note:v$('bn'),st,date:st==='read'?today():''})},
+bSet(id,st){const b=S.books.find(x=>x.id===id);b.st=st;b.date=st==='read'?today():''},
+bDel(id){S.books=S.books.filter(x=>x.id!==id)},
+rate(id,n){const b=S.books.find(x=>x.id===id);b.stars=b.stars===n?0:n},
+kAdd(){const k=num(v$('kk'));if(k>0)S.kg.push({d:v$('kd')||today(),k})},
+kDel(i){S.kg.splice(i,1)},
+imp(){try{const o=JSON.parse($('#imp').value);if(o&&typeof o==='object'){S=Object.assign(S,o);S.set=false}}catch(e){alert&&0;S.err=1}}
+};
+function A(n,...a){H[n](...a);save();render()}
+const bx=on=>`<span class="box">${on?'✓':''}</span>`;
+function vToday(){const d=D(),t=today(),ws=wk(t);
+const N=['Eerst water voor koffie','Elke dag lezen / luisterboek','Gezichtsverzorging','Vitamines'];
+const wd=[...Array(7)].map((_,i)=>add(ws,i));
+const md=new Date(P(t).getFullYear(),P(t).getMonth(),1),mm=[];
+while(md.getMonth()===P(t).getMonth()){mm.push(ymd(md));md.setDate(md.getDate()+1)}
+const cnt=m=>mm.filter(x=>(S.days[x]||{}).mood===m).length;
+const dot=(x,l)=>{const m=(S.days[x]||{}).mood;return `<span class="dot" style="${m?'background:'+MC[m]+';border-color:'+MC[m]:''}">${l||''}</span>`};
+const sd=wd.map(x=>+(S.days[x]||{}).steps).filter(x=>x>0),avg=sd.length?Math.round(sum(sd)/sd.length):0,st=+d.steps||0;
+const wc=S.work.filter(x=>x>='2027-01-01'&&wk(x)===ws).length;
+return `<div class="c"><h2>Non-negotiables</h2>
+${N.map((n,i)=>`<button class="b chk ${d.c[i]?'on':''}" onclick="A('chk',${i})">${bx(d.c[i])}<span>${n}</span></button>`).join('')}
+<div style="margin-top:8px"><b>Koffie</b> <span class="m">max. 3 koppen · nu ${d.coffee}</span></div>
+<div class="cups">${[0,1,2].map(i=>`<button class="b cup ${d.coffee>i?'p':''}" onclick="A('cup',${i})">☕</button>`).join('')}</div>
+<div class="row"><button class="b s" onclick="A('cof',-1)">−1</button><button class="b s" onclick="A('cof',1)">+1 extra kop</button></div>
+${d.coffee>3?`<div class="warn">⚠️ Je zit over je max van 3 koppen (${d.coffee}).</div>`:''}
+<button class="b" style="width:100%;margin-top:10px" onclick="A('newday')">🔄 Nieuwe dag starten</button></div>
+<div class="c"><h2>Eetpatroon</h2><div class="moods">
+<button class="b ${d.mood==='g'?'sel':''}" style="background:var(--g)" onclick="A('mood','g')">Goede dag</button>
+<button class="b ${d.mood==='y'?'sel':''}" style="background:var(--y);color:#222" onclick="A('mood','y')">Redelijke dag</button>
+<button class="b ${d.mood==='p'?'sel':''}" style="background:var(--p)" onclick="A('mood','p')">Eetbui</button></div>
+<div class="m" style="margin:12px 0 6px">Deze week</div>
+<div class="wk">${wd.map((x,i)=>`<div>${['ma','di','wo','do','vr','za','zo'][i]}${dot(x)}</div>`).join('')}</div>
+<div class="m" style="margin-top:12px">Deze maand: 🟢 ${cnt('g')} · 🟡 ${cnt('y')} · 🟣 ${cnt('p')}</div>
+<div class="mon">${mm.map(x=>dot(x,+x.slice(8))).join('')}</div></div>
+<div class="c"><h2>💧 Water</h2><div class="row"><button class="b" style="width:64px" onclick="A('water',-1)">−</button><div class="big grow" style="text-align:center">${d.water}</div><button class="b p" style="width:64px" onclick="A('water',1)">+</button></div>
+<button class="b s" onclick="A('wreset')">Reset</button></div>
+<div class="c"><h2>👟 Stappen</h2><input type="number" inputmode="numeric" placeholder="Stappen vandaag" value="${d.steps}" onchange="A('steps',this.value)">
+<div class="bar" style="margin-top:10px"><i style="width:${Math.min(100,st/70)}%;background:${st>=7000?'var(--g)':'var(--ac)'}"></i></div>
+<div class="m" style="margin-top:6px">${st.toLocaleString('nl-NL')} / 7.000 · weekgemiddelde: ${avg.toLocaleString('nl-NL')}</div></div>
+<div class="c"><h2>🏋️ Sporten</h2><div class="big">${wc}/2 <span class="m">deze week</span></div><div class="m">Jaartotaal 2027: ${S.work.filter(x=>x>='2027-01-01').length}</div>
+<div class="row"><button class="b p grow" style="min-height:60px;font-size:18px" onclick="A('train',1)">+1 training</button><button class="b" onclick="A('train',-1)">−1</button></div></div>`}
+function vClean(){const t=today();
+return S.rooms.map((r,ri)=>{const open=r.t.filter(x=>x.due<=t).length;
+return `<div class="c"><h2>${esc(r.n)} <span class="tag">${open} vandaag</span></h2>
+${r.t.map(k=>{const late=k.due<=t,ed=S.edit===k.id;
+return `<div class="t ${k.due<t?'late':''}"><div><span class="tt">${esc(k.t)}</span><span class="tag">${k.f}</span></div>
+<div class="m">${k.due<t?'Te laat sinds '+fd(k.due):k.due===t?'Vandaag':'Volgende: '+fd(k.due)}</div>
+<div class="row"><button class="b s p" onclick="A('done',${ri},'${k.id}')">✓ Gedaan</button><button class="b s" onclick="A('push',${ri},'${k.id}',1)">Doorschuiven +1 dag</button><button class="b s" onclick="A('push',${ri},'${k.id}',7)">+1 week</button><button class="b s" onclick="A('edit','${k.id}')">✎</button></div>
+${ed?`<div class="in"><input id="et" value="${esc(k.t)}">${fopt(k.f,'ef')}</div><div class="row"><button class="b s p" onclick="A('saveT',${ri},'${k.id}')">Opslaan</button><button class="b s" onclick="A('delT',${ri},'${k.id}')">🗑 Verwijderen</button></div>`:''}</div>`}).join('')}
+<div class="in"><input id="nt${ri}" placeholder="Nieuwe taak…">${fopt('Wekelijks','nf'+ri)}</div><button class="b s" style="margin-top:8px" onclick="A('addT',${ri})">+ Toevoegen</button></div>`}).join('')}
+function vFin(){const pi=cp(),p=PER[pi],f=F(pi);
+const fixT=sum(S.fixed.map(x=>x.a)),paidT=sum(S.fixed.filter(x=>f.paid[x.id]).map(x=>x.a)),g=sum(f.g);
+const col=g>700?'var(--r)':g>650?'var(--o)':'var(--g)';
+const lst=(a,fn,del)=>a.map((x,i)=>`<div class="row"><div class="grow">${fn(x)}</div><button class="x" onclick="A('${del}',${i})">×</button></div>`).join('');
+const sv=S.sav.start+sum(S.sav.list.map(x=>x.a));
+return `<div class="c"><h2>Betaalperiode</h2><select onchange="A('per',+this.value)">${PER.map((x,i)=>`<option value="${i}"${i===pi?' selected':''}>${i+1} · ${fd(x.s)} – ${fd(add(x.e,-1))}</option>`).join('')}</select></div>
+<div class="c"><h2>Vaste uitgaves</h2><div class="big">${eur(fixT)}</div><div class="m">Afgeschreven: ${eur(paidT)} · nog te gaan: ${eur(fixT-paidT)}</div>
+${S.fixed.map(x=>`<div class="row"><button class="b chk grow ${f.paid[x.id]?'on':''}" onclick="A('paid','${x.id}')">${bx(f.paid[x.id])}<span>${esc(x.d)} · ${eur(x.a)}</span></button><button class="x" onclick="A('fixDel','${x.id}')">×</button></div>`).join('')}
+<div class="in"><input id="fd" placeholder="Omschrijving"><input id="fa" inputmode="decimal" placeholder="€" style="max-width:100px"></div><button class="b s" style="margin-top:8px" onclick="A('fixAdd')">+ Vaste last</button></div>
+<div class="c"><h2>🛒 Boodschappen & drogist</h2><div class="big" style="color:${col}">${eur(g)}</div>
+<div class="bar" style="margin:8px 0"><i style="width:${Math.min(100,g/7)}%;background:${col}"></i><span style="position:absolute;left:92.86%;top:0;bottom:0;width:2px;background:var(--tx);opacity:.6"></span></div>
+<div class="m">${g<=650?'Nog '+eur(650-g)+' tot streefgrens (€650)':'<b style="color:var(--o)">Streefgrens met '+eur(g-650)+' overschreden</b>'}<br>${g<=700?'Nog '+eur(700-g)+' tot maximum (€700)':'<b style="color:var(--r)">Maximum met '+eur(g-700)+' overschreden</b>'}</div>
+<div class="in"><input id="ga" inputmode="decimal" placeholder="Bedrag, bijv. 42,50"><button class="b p" onclick="A('gAdd')">+</button></div>
+<div style="margin-top:8px">${lst(f.g,x=>eur(x),'gDel')}</div></div>
+<div class="c"><h2>Overige losse uitgaves</h2><div class="m">Totaal: ${eur(sum(f.o.map(x=>x.a)))}</div>
+${lst(f.o,x=>esc(x.d)+' · '+eur(x.a),'oDel')}
+<div class="in"><input id="od" placeholder="Omschrijving"><input id="oa" inputmode="decimal" placeholder="€" style="max-width:100px"></div><button class="b s" style="margin-top:8px" onclick="A('oAdd')">+ Uitgave</button></div>
+<div class="c"><h2>🐖 Sparen</h2><div class="big">${eur(sv)}</div>
+<div class="row"><span class="m">Beginsaldo</span><input inputmode="decimal" value="${S.sav.start||''}" placeholder="0" onchange="A('savStart',this.value)" style="max-width:120px"></div>
+${lst(S.sav.list,x=>fd(x.d)+' · '+eur(x.a),'savDel')}
+<div class="in"><input id="sa" inputmode="decimal" placeholder="Storting €"><button class="b p" onclick="A('savAdd')">+ Storten</button></div></div>`}
+function stars(b){return `<span>${[1,2,3,4,5].map(n=>`<span class="st ${n<=b.stars?'f':''}" onclick="A('rate','${b.id}',${n})">★</span>`).join('')}</span>`}
+function vRead(){const t=today(),y=+t.slice(0,4),rd=S.books.filter(b=>b.st==='read'&&(b.date||'').startsWith('2027')||b.st==='read'&&!b.date).length;
+const rdAll=S.books.filter(b=>b.st==='read'&&(b.date||'')>='2027-01-01').length;
+const doy=(P(t)-new Date(2027,0,0))/864e5,exp=y<2027?0:y>2027?60:60*doy/365,diff=rdAll-exp;
+const bk=(b,btn)=>`<div class="t"><div class="tt">${esc(b.t)} <span class="tag">${b.form==='Luisterboek'?'🎧':'📖'}</span></div><div class="m">${esc(b.a||'')}${b.date?' · '+fd(b.date):''}</div>${stars(b)}${b.note?`<div class="m">${esc(b.note)}</div>`:''}
+<div class="row">${btn}<button class="x" onclick="A('bDel','${b.id}')">×</button></div></div>`;
+const L=s=>S.books.filter(b=>b.st===s);
+return `<div class="c"><h2>Jaardoel: 60 boeken</h2><div class="big">${rdAll}/60</div><div class="bar" style="margin:8px 0"><i style="width:${Math.min(100,rdAll/.6)}%;background:var(--g)"></i></div>
+<div class="m">Verwacht nu (5 per maand): ${Math.floor(exp)} · ${diff>=0?`op schema, ${Math.floor(diff)} voor`:`${Math.ceil(-diff)} achter op schema`}</div></div>
+<div class="c"><h2>Nu aan het lezen / luisteren</h2>${L('now').map(b=>bk(b,`<button class="b p s" onclick="A('bSet','${b.id}','read')">✓ Uitgelezen</button>`)).join('')||'<div class="m">Niets bezig.</div>'}</div>
+<div class="c"><h2>Boek toevoegen</h2><input id="bt" placeholder="Titel"><div class="in"><input id="ba" placeholder="Auteur"></div>
+<div class="in"><select id="bf"><option>Boek</option><option>Luisterboek</option></select><select id="br"><option value="0">Sterren</option>${[1,2,3,4,5].map(n=>`<option value="${n}">${'★'.repeat(n)}</option>`).join('')}</select></div>
+<div class="in"><select id="bs"><option value="now">Nu bezig</option><option value="todo">Nog te lezen</option><option value="read">Uitgelezen</option></select></div>
+<div class="in"><input id="bn" placeholder="Notitie of quote (optioneel)"></div><button class="b p" style="width:100%;margin-top:8px" onclick="A('bAdd')">Toevoegen</button></div>
+<div class="c"><h2>Uitgelezen (${rdAll})</h2>${L('read').slice().reverse().map(b=>bk(b,'')).join('')||'<div class="m">Nog niets.</div>'}</div>
+<div class="c"><h2>Nog te lezen (${L('todo').length})</h2>${L('todo').map(b=>bk(b,`<button class="b s" onclick="A('bSet','${b.id}','now')">▶ Start</button>`)).join('')||'<div class="m">Leeg.</div>'}</div>`}
+function chart(){const a=S.kg.slice().sort((x,y)=>x.d<y.d?-1:1);if(a.length<2)return '<div class="m">Voeg minstens 2 metingen toe voor de grafiek.</div>';
+const t0=Math.min(P('2027-01-01'),P(a[0].d)),t1=Math.max(P('2027-12-31'),P(a[a.length-1].d));
+const ys=a.map(x=>x.k),lo=Math.floor(Math.min(...ys))-1,hi=Math.ceil(Math.max(...ys))+1,W=320,Hh=180,l=34,r=8,tp=10,bt=22;
+const X=d=>l+(P(d)-t0)/(t1-t0)*(W-l-r),Y=k=>tp+(hi-k)/(hi-lo)*(Hh-tp-bt);
+const pts=a.map(x=>X(x.d).toFixed(1)+','+Y(x.k).toFixed(1)).join(' ');
+return `<svg viewBox="0 0 ${W} ${Hh}" width="100%" role="img" aria-label="Gewichtsverloop">
+${[lo,(lo+hi)/2,hi].map(v=>`<line x1="${l}" x2="${W-r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--bd)"/><text x="2" y="${Y(v)+3}">${v.toFixed(1)}</text>`).join('')}
+${[...'JFMAMJJASOND'].map((c,m)=>`<text x="${X('2027-'+pad(m+1)+'-01')+4}" y="${Hh-6}">${c}</text>`).join('')}
+<polyline points="${pts}" fill="none" stroke="var(--ac)" stroke-width="2.5"/>${a.map(x=>`<circle cx="${X(x.d)}" cy="${Y(x.k)}" r="3.5" fill="var(--ac)"/>`).join('')}</svg>`}
+function vKg(){const a=S.kg.map((x,i)=>({...x,i})).sort((x,y)=>x.d<y.d?1:-1);
+return `<div class="c"><h2>Gewicht</h2><div class="in"><input id="kk" inputmode="decimal" placeholder="kg"><input id="kd" type="date" value="${today()}"></div><button class="b p" style="width:100%;margin-top:8px" onclick="A('kAdd')">Opslaan</button></div>
+<div class="c"><h2>Verloop</h2>${chart()}</div>
+<div class="c"><h2>Metingen</h2>${a.map(x=>`<div class="row"><div class="grow">${fd(x.d)} · <b>${x.k.toLocaleString('nl-NL')} kg</b></div><button class="x" onclick="A('kDel',${x.i})">×</button></div>`).join('')||'<div class="m">Nog geen metingen.</div>'}</div>`}
+function vSet(){const j=JSON.stringify(S,null,1);return `<div class="c"><h2>Instellingen & back-up</h2><div class="m">Alles staat in de browser van deze telefoon. Kopieer de back-up en bewaar die ergens veilig.</div>
+<textarea id="exp" readonly onclick="this.select()">${esc(j)}</textarea><button class="b p" style="width:100%;margin-top:8px" onclick="cpy()">📋 Kopieer back-up (JSON)</button><div id="cm" class="m"></div>
+<h2 style="margin-top:16px">Terugzetten</h2><textarea id="imp" placeholder="Plak hier je back-up…"></textarea><button class="b" style="width:100%;margin-top:8px" onclick="A('imp')">Herstel uit back-up</button></div>`}
+function cpy(){const t=$('#exp');t.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}
+const done=()=>{$('#cm').textContent='Gekopieerd ✓'};
+if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t.value).then(done,()=>{ok?done():$('#cm').textContent='Selecteer de tekst en kopieer handmatig.'});else ok?done():$('#cm').textContent='Selecteer de tekst en kopieer handmatig.'}
+const TABS=[['☀️','Vandaag',vToday],['🧹','Schoonmaak',vClean],['💶','Financiën',vFin],['📚','Lezen',vRead],['⚖️','Gewicht',vKg]];
+function render(){const y=scrollY;
+$('#app').innerHTML=`<h1><span>${S.set?'Instellingen':TABS[S.tab][1]} · ${new Date().toLocaleDateString('nl-NL',{weekday:'short',day:'numeric',month:'short'})}</span><button class="b s" onclick="A('set')">⚙️</button></h1>`+(today()<'2027-01-01'?'<div class="c m">Alles start op 1 januari 2027. Alleen de eerste betaalperiode begint al op 25 december.</div>':'')+(S.set?vSet():TABS[S.tab][2]());
+$('#nav').innerHTML=TABS.map((t,i)=>`<button class="${i===S.tab&&!S.set?'act':''}" onclick="A('tab',${i})"><span>${t[0]}</span>${t[1]}</button>`).join('');
+}
+render();
+</script>
+</body>
+</html>
